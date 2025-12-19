@@ -1,0 +1,848 @@
+{
+  "id": "e3900c17-814e-4c7b-a794-d678091afaeb",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.appeal_processes": {
+      "name": "appeal_processes",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "jurisdiction_id": {
+          "name": "jurisdiction_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "internal_appeal_available": {
+          "name": "internal_appeal_available",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": true
+        },
+        "internal_appeal_deadline_days": {
+          "name": "internal_appeal_deadline_days",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "internal_appeal_authority": {
+          "name": "internal_appeal_authority",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "internal_appeal_process": {
+          "name": "internal_appeal_process",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "external_appeal_body": {
+          "name": "external_appeal_body",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "external_appeal_deadline_days": {
+          "name": "external_appeal_deadline_days",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "external_appeal_fee_required": {
+          "name": "external_appeal_fee_required",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "external_appeal_fee": {
+          "name": "external_appeal_fee",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "judicial_appeal_deadline_days": {
+          "name": "judicial_appeal_deadline_days",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "judicial_appeal_venue": {
+          "name": "judicial_appeal_venue",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "in_camera_review_available": {
+          "name": "in_camera_review_available",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "attorney_fees_available": {
+          "name": "attorney_fees_available",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "attorney_fees_criteria": {
+          "name": "attorney_fees_criteria",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "attorney_fees_statute": {
+          "name": "attorney_fees_statute",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "burden_of_proof": {
+          "name": "burden_of_proof",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "standard_of_review": {
+          "name": "standard_of_review",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "appeal_decision_deadline_days": {
+          "name": "appeal_decision_deadline_days",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "appeal_statute": {
+          "name": "appeal_statute",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "verified_date": {
+          "name": "verified_date",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "verified_source": {
+          "name": "verified_source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "appeal_processes_jurisdiction_id_jurisdictions_id_fk": {
+          "name": "appeal_processes_jurisdiction_id_jurisdictions_id_fk",
+          "tableFrom": "appeal_processes",
+          "tableTo": "jurisdictions",
+          "columnsFrom": [
+            "jurisdiction_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.exemptions": {
+      "name": "exemptions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "jurisdiction_id": {
+          "name": "jurisdiction_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "category": {
+          "name": "category",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subcategory": {
+          "name": "subcategory",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "citation": {
+          "name": "citation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scope": {
+          "name": "scope",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_mandatory": {
+          "name": "is_mandatory",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": true
+        },
+        "has_balancing_test": {
+          "name": "has_balancing_test",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "balancing_test_description": {
+          "name": "balancing_test_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "has_public_interest_override": {
+          "name": "has_public_interest_override",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "public_interest_criteria": {
+          "name": "public_interest_criteria",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "leading_cases": {
+          "name": "leading_cases",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "verified_date": {
+          "name": "verified_date",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "verified_source": {
+          "name": "verified_source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "exemptions_jurisdiction_id_jurisdictions_id_fk": {
+          "name": "exemptions_jurisdiction_id_jurisdictions_id_fk",
+          "tableFrom": "exemptions",
+          "tableTo": "jurisdictions",
+          "columnsFrom": [
+            "jurisdiction_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.fee_structures": {
+      "name": "fee_structures",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "jurisdiction_id": {
+          "name": "jurisdiction_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "search_fee_allowed": {
+          "name": "search_fee_allowed",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "search_fee_amount": {
+          "name": "search_fee_amount",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "search_fee_notes": {
+          "name": "search_fee_notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "copy_fee_per_page": {
+          "name": "copy_fee_per_page",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "copy_fee_notes": {
+          "name": "copy_fee_notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "electronic_fee": {
+          "name": "electronic_fee",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "electronic_fee_notes": {
+          "name": "electronic_fee_notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "certification_fee": {
+          "name": "certification_fee",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "other_fees": {
+          "name": "other_fees",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fee_waiver_available": {
+          "name": "fee_waiver_available",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "fee_waiver_criteria": {
+          "name": "fee_waiver_criteria",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fee_waiver_statute": {
+          "name": "fee_waiver_statute",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "public_interest_reduction": {
+          "name": "public_interest_reduction",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "public_interest_criteria": {
+          "name": "public_interest_criteria",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "indigency_waiver_available": {
+          "name": "indigency_waiver_available",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "indigency_waiver_criteria": {
+          "name": "indigency_waiver_criteria",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "maximum_fee": {
+          "name": "maximum_fee",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fee_estimate_required": {
+          "name": "fee_estimate_required",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "fee_statute": {
+          "name": "fee_statute",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "waiver_statute": {
+          "name": "waiver_statute",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "verified_date": {
+          "name": "verified_date",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "verified_source": {
+          "name": "verified_source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "fee_structures_jurisdiction_id_jurisdictions_id_fk": {
+          "name": "fee_structures_jurisdiction_id_jurisdictions_id_fk",
+          "tableFrom": "fee_structures",
+          "tableTo": "jurisdictions",
+          "columnsFrom": [
+            "jurisdiction_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.jurisdictions": {
+      "name": "jurisdictions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "short_name": {
+          "name": "short_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "type": {
+          "name": "type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "statute_name": {
+          "name": "statute_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "statute_citation": {
+          "name": "statute_citation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "population": {
+          "name": "population",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "capital_city": {
+          "name": "capital_city",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "official_website": {
+          "name": "official_website",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.processing_requirements": {
+      "name": "processing_requirements",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "jurisdiction_id": {
+          "name": "jurisdiction_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "initial_response_days": {
+          "name": "initial_response_days",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "response_unit": {
+          "name": "response_unit",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "response_description": {
+          "name": "response_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "extension_allowed": {
+          "name": "extension_allowed",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "extension_max_days": {
+          "name": "extension_max_days",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "extension_conditions": {
+          "name": "extension_conditions",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ag_review_allowed": {
+          "name": "ag_review_allowed",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "ag_review_timeline": {
+          "name": "ag_review_timeline",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "production_deadline_days": {
+          "name": "production_deadline_days",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "production_deadline_unit": {
+          "name": "production_deadline_unit",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "expedited_available": {
+          "name": "expedited_available",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "expedited_criteria": {
+          "name": "expedited_criteria",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "expedited_timeline": {
+          "name": "expedited_timeline",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "response_time_statute": {
+          "name": "response_time_statute",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "extension_statute": {
+          "name": "extension_statute",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "verified_date": {
+          "name": "verified_date",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "verified_source": {
+          "name": "verified_source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "processing_requirements_jurisdiction_id_jurisdictions_id_fk": {
+          "name": "processing_requirements_jurisdiction_id_jurisdictions_id_fk",
+          "tableFrom": "processing_requirements",
+          "tableTo": "jurisdictions",
+          "columnsFrom": [
+            "jurisdiction_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.statute_texts": {
+      "name": "statute_texts",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "jurisdiction_id": {
+          "name": "jurisdiction_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "full_text": {
+          "name": "full_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "statute_name": {
+          "name": "statute_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "statute_citation": {
+          "name": "statute_citation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "last_amended": {
+          "name": "last_amended",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "statute_texts_jurisdiction_id_jurisdictions_id_fk": {
+          "name": "statute_texts_jurisdiction_id_jurisdictions_id_fk",
+          "tableFrom": "statute_texts",
+          "tableTo": "jurisdictions",
+          "columnsFrom": [
+            "jurisdiction_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

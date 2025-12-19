@@ -1,0 +1,15 @@
+# robots.txt for theholefoundation.org
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://theholefoundation.org/sitemap.xml
+
+# Disallow auth pages
+Disallow: /login
+Disallow: /callback
+Disallow: /api/
+
+# Crawl-delay (be nice to bots)
+Crawl-delay: 1

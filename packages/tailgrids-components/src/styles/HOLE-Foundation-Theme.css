@@ -1,0 +1,325 @@
+/**
+ * HOLE Foundation - TailGrids Custom Theme
+ * Based on Real Truth 1.03 Design System
+ * For theholetruth.org
+ *
+ * This theme replaces the default TailGrids colors with HOLE Foundation's
+ * brand colors for democracy, transparency, and civic engagement.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap') layer(base);
+
+@import 'tailwindcss';
+
+@plugin 'tailgrids/plugin';
+
+@theme {
+  /* ============================================
+     HOLE Foundation Brand Colors
+     ============================================ */
+
+  /* Primary - Democracy Blue */
+  --color-primary: #1e3a8a;
+  --color-primary-50: #f9f9ff;
+  --color-primary-100: #d4d6ff;
+  --color-primary-200: #bbbfff;
+  --color-primary-300: #a3a9ff;
+  --color-primary-400: #8c94ee;
+  --color-primary-500: #757fd8;
+  --color-primary-600: #5f6bc1;
+  --color-primary-700: #4a58a9;
+  --color-primary-800: #364590;
+  --color-primary-900: #243474;
+  --color-primary-950: #152457;
+
+  /* Surface - Surface Blue (backgrounds & UI) */
+  --color-surface: #172144;
+  --color-surface-50: #fbfdff;
+  --color-surface-100: #d8daff;
+  --color-surface-200: #c1c3ed;
+  --color-surface-300: #aaaed9;
+  --color-surface-400: #9498c4;
+  --color-surface-500: #7f83ae;
+  --color-surface-600: #6b6f99;
+  --color-surface-700: #575c83;
+  --color-surface-800: #44496d;
+  --color-surface-900: #323756;
+  --color-surface-950: #22263f;
+
+  /* Success - Transparency Green */
+  --color-success: #6f9200;
+  --color-success-50: #f6ff9c;
+  --color-success-100: #d0e869;
+  --color-success-200: #b7d249;
+  --color-success-300: #9ebd27;
+  --color-success-400: #86a700;
+  --color-success-500: #6f9200;
+  --color-success-600: #597d00;
+  --color-success-700: #456900;
+  --color-success-800: #345500;
+  --color-success-900: #274100;
+  --color-success-950: #1f2e00;
+
+  /* Warning - AI Orange */
+  --color-warning: #f04d10;
+  --color-warning-50: #ffdca8;
+  --color-warning-100: #ffb27a;
+  --color-warning-200: #ff985d;
+  --color-warning-300: #ff7e43;
+  --color-warning-400: #ff652a;
+  --color-warning-500: #f04d10;
+  --color-warning-600: #d63500;
+  --color-warning-700: #ba1d00;
+  --color-warning-800: #9d0000;
+  --color-warning-900: #7f0000;
+  --color-warning-950: #600000;
+
+  /* Error - Use AI Orange variant */
+  --color-error: #f95316;
+
+  /* Neutrals - Black */
+  --color-black: #191a1c;
+  --color-black-50: #feffff;
+  --color-black-100: #dcdddf;
+  --color-black-200: #c5c6c9;
+  --color-black-300: #afb1b3;
+  --color-black-400: #9a9b9e;
+  --color-black-500: #858689;
+  --color-black-600: #717274;
+  --color-black-700: #5d5e61;
+  --color-black-800: #4a4b4d;
+  --color-black-900: #38393b;
+  --color-black-950: #272829;
+
+  /* Neutrals - White */
+  --color-white: #fdfdf6;
+  --color-white-50: #fffffa;
+  --color-white-100: #ddddd7;
+  --color-white-200: #c7c7c1;
+  --color-white-300: #b1b1ab;
+  --color-white-400: #9b9b95;
+  --color-white-500: #878780;
+  --color-white-600: #72726c;
+  --color-white-700: #5f5f59;
+  --color-white-800: #4c4c47;
+  --color-white-900: #393935;
+  --color-white-950: #282824;
+
+  /* Neutrals - Warm Grey */
+  --color-gray: #726e6e;
+  --color-gray-50: #fffefe;
+  --color-gray-100: #e0dcdc;
+  --color-gray-200: #c9c5c5;
+  --color-gray-300: #b4b0b0;
+  --color-gray-400: #9e9a9a;
+  --color-gray-500: #898585;
+  --color-gray-600: #757171;
+  --color-gray-700: #615d5d;
+  --color-gray-800: #4e4b4b;
+  --color-gray-900: #3b3838;
+  --color-gray-950: #2a2727;
+
+  /* Legacy color mappings for TailGrids compatibility */
+  --color-body-color: #637381;
+  --color-stroke: #d0d5dd;
+
+  /* ============================================
+     Typography - HOLE Foundation Fonts
+     ============================================ */
+
+  --font-family-sans: 'Muller Next', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-heading: 'AgencyFB', 'Arial', sans-serif;
+  --font-family-mono: 'Martian Mono Variable', 'Courier New', monospace;
+
+  /* Font Sizes (matching HOLE Foundation scale) */
+  --font-size-xs: 0.75rem;      /* 12px */
+  --font-size-sm: 0.875rem;     /* 14px */
+  --font-size-base: 1rem;       /* 16px - Default body */
+  --font-size-lg: 1.125rem;     /* 18px */
+  --font-size-xl: 1.25rem;      /* 20px - H6 */
+  --font-size-2xl: 1.5rem;      /* 24px - H5 */
+  --font-size-3xl: 1.875rem;    /* 30px - H4 */
+  --font-size-4xl: 2.25rem;     /* 36px - H3 */
+  --font-size-5xl: 3rem;        /* 48px - H2 */
+  --font-size-6xl: 3.75rem;     /* 60px - H1 */
+  --font-size-7xl: 6rem;        /* 96px - Display */
+
+  /* ============================================
+     Shadows
+     ============================================ */
+
+  --shadow-xs: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0px 1px 3px 0px rgba(16, 24, 40, 0.1), 0px 1px 2px 0px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0px 4px 8px -2px rgba(16, 24, 40, 0.1), 0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0px 4px 6px -2px rgba(16, 24, 40, 0.03), 0px 12px 16px -4px rgba(16, 24, 40, 0.08);
+  --shadow-xl: 0px 8px 8px -4px rgba(16, 24, 40, 0.03), 0px 20px 24px -4px rgba(16, 24, 40, 0.08);
+  --shadow-2xl: 0px 24px 48px -12px rgba(16, 24, 40, 0.18);
+  --shadow-3xl: 0px 32px 64px -12px rgba(16, 24, 40, 0.14);
+  --shadow-three: 0px 1px 5px rgba(0, 0, 0, 0.14);
+
+  /* ============================================
+     Border Radius (4px base unit system)
+     ============================================ */
+
+  --radius-sm: 0.125rem;   /* 2px */
+  --radius-base: 0.25rem;  /* 4px */
+  --radius-md: 0.375rem;   /* 6px */
+  --radius-lg: 0.5rem;     /* 8px */
+  --radius-xl: 0.75rem;    /* 12px */
+  --radius-2xl: 1rem;      /* 16px */
+  --radius-3xl: 1.5rem;    /* 24px */
+  --radius-full: 9999px;
+
+  /* ============================================
+     Spacing (4px base unit)
+     ============================================ */
+
+  --spacing-xs: 0.25rem;   /* 4px */
+  --spacing-sm: 0.5rem;    /* 8px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2rem;      /* 32px */
+  --spacing-2xl: 3rem;     /* 48px */
+  --spacing-3xl: 4rem;     /* 64px */
+  --spacing-4xl: 6rem;     /* 96px */
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  body {
+    font-family: var(--font-family-sans);
+    color: var(--color-black);
+    background-color: var(--color-white);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-heading);
+  }
+
+  h1 {
+    font-size: var(--font-size-6xl);
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: var(--font-size-5xl);
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-size: var(--font-size-4xl);
+    letter-spacing: -0.02em;
+  }
+
+  h4 {
+    font-size: var(--font-size-3xl);
+  }
+
+  h5 {
+    font-size: var(--font-size-2xl);
+  }
+
+  h6 {
+    font-size: var(--font-size-xl);
+  }
+
+  code, pre {
+    font-family: var(--font-family-mono);
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+/* ============================================
+   Component Styles (from TailGrids)
+   ============================================ */
+
+.snap {
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+
+.snap::-webkit-scrollbar {
+  display: none;
+}
+
+.snap > img {
+  scroll-snap-align: center;
+}
+
+.navbarTogglerActive > span:nth-child(1) {
+  @apply top-[7px] rotate-45;
+}
+
+.navbarTogglerActive > span:nth-child(2) {
+  @apply opacity-0;
+}
+
+.navbarTogglerActive > span:nth-child(3) {
+  @apply -top-2 rotate-[135deg];
+}
+
+input:checked ~ .dot .active {
+  @apply block;
+}
+
+input:checked ~ .dot .inactive {
+  @apply hidden;
+}
+
+input#toggleFive:checked ~ .dot > span {
+  @apply bg-primary;
+}
+
+/* ============================================
+   Dark Mode Support
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    color: var(--color-white);
+    background-color: var(--color-surface-950);
+  }
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+.text-democracy {
+  color: var(--color-primary);
+}
+
+.bg-democracy {
+  background-color: var(--color-primary);
+}
+
+.text-transparency {
+  color: var(--color-success);
+}
+
+.bg-transparency {
+  background-color: var(--color-success);
+}
+
+.text-ai {
+  color: var(--color-warning);
+}
+
+.bg-ai {
+  background-color: var(--color-warning);
+}

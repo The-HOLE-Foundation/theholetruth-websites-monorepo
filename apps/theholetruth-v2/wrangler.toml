@@ -1,0 +1,37 @@
+name = "theholetruth-staging"
+compatibility_date = "2024-10-22"
+pages_build_output_dir = "dist/spa"
+
+# D1 Database for FOIA Request Tracking (not used yet - using Neon instead)
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "theholetruth-foia-requests"
+# database_id = "513e3c28-b266-441b-94ea-3991f557717f"
+
+# Cloudflare Secrets Store bindings
+# These secrets are already configured in the default_secrets_store
+# Store ID: ea3ca7dda26340fd8cf2e5ff4fdec582
+[[secrets_store_secrets]]
+binding = "DATABASE_URL"
+store_id = "ea3ca7dda26340fd8cf2e5ff4fdec582"
+secret_name = "DATABASE_URL"
+
+[[secrets_store_secrets]]
+binding = "ANTHROPIC_API_KEY"
+store_id = "ea3ca7dda26340fd8cf2e5ff4fdec582"
+secret_name = "ANTHROPIC_API_KEY"
+
+[[secrets_store_secrets]]
+binding = "VITE_AUTH0_DOMAIN"
+store_id = "ea3ca7dda26340fd8cf2e5ff4fdec582"
+secret_name = "VITE_AUTH0_DOMAIN"
+
+[[secrets_store_secrets]]
+binding = "VITE_AUTH0_CLIENT_ID"
+store_id = "ea3ca7dda26340fd8cf2e5ff4fdec582"
+secret_name = "VITE_AUTH0_CLIENT_ID"
+
+[[secrets_store_secrets]]
+binding = "VITE_AUTH0_AUDIENCE"
+store_id = "ea3ca7dda26340fd8cf2e5ff4fdec582"
+secret_name = "VITE_AUTH0_AUDIENCE"

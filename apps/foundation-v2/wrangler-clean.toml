@@ -1,0 +1,29 @@
+name = "foundation-v2"
+main = "dist/server/worker-build.mjs"
+compatibility_date = "2025-12-16"
+compatibility_flags = ["nodejs_compat"]
+
+account_id = "1a25a792e801e687b9fe4932030cf6a6"
+
+# Assets configuration for static files
+[site]
+bucket = "dist/spa"
+
+# Environment variables
+[vars]
+ENVIRONMENT = "preview"
+
+# Secrets Store
+[[secrets_store]]
+binding = "SECRETS"
+store_name = "hole-foundation-secrets"
+
+# Preview environment (default)
+[env.preview]
+name = "foundation-v2-preview"
+vars = { ENVIRONMENT = "preview" }
+
+# Production environment  
+[env.production]
+name = "foundation-v2-production"
+vars = { ENVIRONMENT = "production" }

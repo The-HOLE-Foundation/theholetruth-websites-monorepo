@@ -1,0 +1,45 @@
+# ============================================
+# Foundation v2 - Cloudflare Workers Builds Configuration
+# ============================================
+# Enables automatic GitHub deployments via Workers Builds
+
+name = "foundation-v2"
+main = "dist/server/worker-build.mjs"
+compatibility_date = "2025-12-03"
+compatibility_flags = ["nodejs_compat"]
+
+# Use The HOLE Foundation account
+account_id = "1a25a792e801e687b9fe4932030cf6a6"
+
+# Workers Builds - Automatic build on GitHub push
+[build]
+command = "cd ../.. && pnpm install && pnpm --filter @hole/tailgrids-components build && cd apps/foundation-v2 && pnpm build"
+
+# Serve static files from dist/spa
+[site]
+bucket = "./dist/spa"
+
+# Environment variables
+[vars]
+ENVIRONMENT = "production"
+NODE_ENV = "production"
+
+# Cloudflare Secrets Store (shared across all HOLE Foundation projects)
+[[secrets_store]]
+binding = "SECRETS"
+store_name = "hole-foundation-secrets"
+
+# Secrets available in Secrets Store:
+# - DATABASE_URL (Neon connection string)
+# - AUTH0_DOMAIN, AUTH0_CLIENT_ID, AUTH0_AUDIENCE
+# - TURNSTILE_SECRET_KEY
+
+# Staging environment
+[env.staging]
+name = "foundation-v2-staging"
+vars = { ENVIRONMENT = "staging" }
+
+# Preview environment for PRs
+[env.preview]
+name = "foundation-v2-preview"
+vars = { ENVIRONMENT = "preview" }

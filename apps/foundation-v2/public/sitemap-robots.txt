@@ -1,0 +1,11 @@
+# TheHOLEFoundation.org - Robots.txt
+# Welcoming search engines to help people find transparency tools
+
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://theholefoundation.org/sitemap.xml
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1

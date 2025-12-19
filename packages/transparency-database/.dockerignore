@@ -1,0 +1,121 @@
+# ============================================
+# HOLE Web Development Lab - .dockerignore
+# ============================================
+# Excludes sensitive files and build artifacts from Docker image
+# CRITICAL: Prevents .env files and secrets from being copied to container
+
+# ============================================
+# Secrets and Environment Files (NEVER INCLUDE)
+# ============================================
+.env
+.env.*
+!.env.example
+.dev.vars
+**/.env
+**/.env.*
+!**/.env.example
+
+# Security-classified documents
+**/*-CONF.md
+**/*-RESTRICTED.md
+**/*-INTERNAL.md
+
+# Cloudflare credentials
+.wrangler/
+.wrangler-state/
+wrangler-dist/
+
+# ============================================
+# Version Control
+# ============================================
+.git/
+.gitignore
+.gitattributes
+.github/
+
+# ============================================
+# Dependencies (installed during build)
+# ============================================
+node_modules/
+**/node_modules/
+.pnpm-store/
+.pnpm-debug.log
+
+# ============================================
+# Build Artifacts and Caches
+# ============================================
+dist/
+build/
+.next/
+.turbo/
+.cache/
+*.log
+*.tsbuildinfo
+
+# App-specific dist (will be built in container)
+apps/foundation-v2/dist/
+apps/theholetruth-v2/dist/
+
+# ============================================
+# Development Files
+# ============================================
+.devcontainer/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary documents
+docs-temp/
+docs-working/session-notes/
+Documentation/Archive/
+
+# ============================================
+# OS Files
+# ============================================
+.DS_Store
+Thumbs.db
+*.pid
+*.seed
+*.pid.lock
+
+# ============================================
+# Testing and Coverage
+# ============================================
+coverage/
+.nyc_output/
+*.test.js
+*.spec.js
+**/__tests__/
+**/__mocks__/
+
+# ============================================
+# Local Development Mounts
+# ============================================
+/workspace/tailgrids-pro/
+
+# ============================================
+# Temporary and Debug Files
+# ============================================
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup
+debug-*.log
+debug-*.json
+
+# ============================================
+# Database Files
+# ============================================
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================
+# Deployment Artifacts
+# ============================================
+.vercel/
+.netlify/
+.cloudflare/
