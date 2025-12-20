@@ -81,3 +81,7 @@ coverage/
 
 # Turbo (if used)
 .turbo/
+
+# Embedded repos to ignore
+apps/theholetruth-v2/THT-v2/
+apps/theholetruth-v2/Theholefoundation-org-website/

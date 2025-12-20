@@ -293,8 +293,8 @@ importers:
         specifier: ^0.71.0
         version: 0.71.0(zod@3.25.76)
       '@hole-foundation/transparency-database':
-        specifier: file:../../../us-transparency-laws-database
-        version: file:../us-transparency-laws-database
+        specifier: workspace:^
+        version: link:../../packages/transparency-database
       '@hole/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -319,6 +319,9 @@ importers:
       express:
         specifier: ^5.1.0
         version: 5.1.0
+      hono:
+        specifier: ^4.11.1
+        version: 4.11.1
       uuid:
         specifier: ^13.0.0
         version: 13.0.0
@@ -5497,6 +5500,11 @@ packages:
     resolution: {integrity: sha512-E3a5VwgXimGHwpRGV+WxRTKeSp2DW5DI5MWv34ulL3t5UNmyJWCQ1KmLEHbYzcfThfXG8amBL+fCYPneGHC4VA==}
     dev: true
 
+  /hono@4.11.1:
+    resolution: {integrity: sha512-KsFcH0xxHes0J4zaQgWbYwmz3UPOOskdqZmItstUG93+Wk1ePBLkLGwbP9zlmh1BFUiL8Qp+Xfu9P7feJWpGNg==}
+    engines: {node: '>=16.9.0'}
+    dev: false
+
   /http-errors@2.0.1:
     resolution: {integrity: sha512-4FbRdAX+bSdmo4AUFuS0WNiPz8NgFt+r8ThgNWmlrjQjt1Q7ZR9+zTlce2859x4KSXrwIsaeTqDoKQmtP8pLmQ==}
     engines: {node: '>= 0.8'}
@@ -7915,8 +7923,3 @@ packages:
       '@types/react': 18.3.27
       react: 18.3.1
     dev: true
-
-  file:../us-transparency-laws-database:
-    resolution: {directory: ../us-transparency-laws-database, type: directory}
-    name: us-transparency-laws-database
-    dev: false

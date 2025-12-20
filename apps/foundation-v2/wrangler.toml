@@ -1,10 +1,10 @@
 # ============================================
-# Foundation v2 - Cloudflare Workers Builds Configuration
+# TheHoleTruth v2 - Cloudflare Workers Builds Configuration
 # ============================================
 # Enables automatic GitHub deployments via Workers Builds
 
-name = "foundation-v2"
-main = "dist/server/worker-build.mjs"
+name = "theholetruth-org-active"
+main = "dist/server/worker-hono.mjs"
 compatibility_date = "2025-12-03"
 compatibility_flags = ["nodejs_compat"]
 
@@ -13,33 +13,95 @@ account_id = "1a25a792e801e687b9fe4932030cf6a6"
 
 # Workers Builds - Automatic build on GitHub push
 [build]
-command = "cd ../.. && pnpm install && pnpm --filter @hole/tailgrids-components build && cd apps/foundation-v2 && pnpm build"
+command = "cd ../.. && pnpm install && pnpm --filter @hole/tailgrids-components build && cd apps/theholetruth-v2 && pnpm build"
 
-# Serve static files from dist/spa
-[site]
-bucket = "./dist/spa"
+# Serve static files from dist/spa (using newer assets config)
+[assets]
+directory = "./dist/spa"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+# Run Worker first for API routes, serve static assets for everything else
+run_worker_first = ["/api/*"]
+
+# R2 bucket for user-generated content
+[[r2_buckets]]
+binding = "USER_CONTENT"
+bucket_name = "hole-user-content"
+
+# Hyperdrive for Neon database connection pooling
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "5ae0aa01a75645f39cb45f06f24f7989"
 
 # Environment variables
 [vars]
 ENVIRONMENT = "production"
 NODE_ENV = "production"
+# Turnstile (public site key - OK to commit)
+TURNSTILE_SITE_KEY = "0x4AAAAAAB0wor4WKZpEVW5S"
 
-# Cloudflare Secrets Store (shared across all HOLE Foundation projects)
-[[secrets_store]]
-binding = "SECRETS"
-store_name = "hole-foundation-secrets"
+# Secrets (set via: wrangler secret put <KEY>)
+# - TURNSTILE_SECRET_KEY (Cloudflare Turnstile secret)
+# - DATABASE_URL (Neon PostgreSQL connection)
+# - ANTHROPIC_API_KEY (Claude API for FOIA Generator)
+# - AUTH0_DOMAIN (auth.theholetruth.org)
+# - AUTH0_CLIENT_ID
+# - AUTH0_AUDIENCE
+# - AUTH0_CLIENT_SECRET
 
-# Secrets available in Secrets Store:
-# - DATABASE_URL (Neon connection string)
-# - AUTH0_DOMAIN, AUTH0_CLIENT_ID, AUTH0_AUDIENCE
-# - TURNSTILE_SECRET_KEY
+# Observability - Enable logs and traces
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+invocation_logs = true
 
 # Staging environment
 [env.staging]
-name = "foundation-v2-staging"
+name = "theholetruth-v2-staging"
 vars = { ENVIRONMENT = "staging" }
 
 # Preview environment for PRs
 [env.preview]
-name = "foundation-v2-preview"
-vars = { ENVIRONMENT = "preview" }
+name = "theholetruth-org-preview"
+vars = { ENVIRONMENT = "preview", TURNSTILE_SITE_KEY = "0x4AAAAAAB0wor4WKZpEVW5S" }
+
+[env.preview.observability]
+enabled = true
+head_sampling_rate = 1
+
+[env.preview.observability.logs]
+enabled = true
+invocation_logs = true
+
+# Test environment for continuous deployment testing
+[env.test]
+name = "theholetruth-org-test"
+vars = { ENVIRONMENT = "test", NODE_ENV = "production", TURNSTILE_SITE_KEY = "0x4AAAAAAB0wor4WKZpEVW5S" }
+
+# R2 bucket for user-generated content (test env)
+[[env.test.r2_buckets]]
+binding = "USER_CONTENT"
+bucket_name = "hole-user-content"
+
+# Hyperdrive for Neon database connection pooling (test env)
+[[env.test.hyperdrive]]
+binding = "HYPERDRIVE"
+id = "5ae0aa01a75645f39cb45f06f24f7989"
+
+# Secrets Store - Shared secrets across all HOLE Foundation projects
+[[env.test.secrets_store]]
+binding = "SECRETS"
+store_id = "ea3ca7dda26340fd8cf2e5ff4fdec582"
+
+# Note: Assets binding inherits from top level
+
+[env.test.observability]
+enabled = true
+head_sampling_rate = 1
+
+[env.test.observability.logs]
+enabled = true
+invocation_logs = true

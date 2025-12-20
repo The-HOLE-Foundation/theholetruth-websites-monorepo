@@ -7,8 +7,8 @@ import { createServer } from "./server";
 export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
-    port: 5173, // Fixed port for Auth0 callback compatibility
-    strictPort: true, // Fail if port is in use, don't auto-increment
+    port: 8083, // Changed from 5173 to avoid conflicts
+    strictPort: false, // Allow auto-increment if port is busy
     fs: {
       allow: [".", "./client", "./shared", "../../node_modules"],
       deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "server/**"],

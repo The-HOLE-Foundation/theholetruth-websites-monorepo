@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.71.0",
-    "@hole-foundation/transparency-database": "file:../../../us-transparency-laws-database",
+    "@hole-foundation/transparency-database": "workspace:^",
     "@hole/shared": "workspace:*",
     "@hole/tailgrids-components": "workspace:*",
     "@neondatabase/serverless": "^1.0.2",
@@ -32,6 +32,7 @@
     "dotenv": "^17.2.1",
     "drizzle-orm": "^0.44.7",
     "express": "^5.1.0",
+    "hono": "^4.11.1",
     "uuid": "^13.0.0",
     "zod": "^3.25.76"
   },

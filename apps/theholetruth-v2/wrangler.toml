@@ -1,6 +1,44 @@
-name = "theholetruth-staging"
+# ============================================
+# TheHoleTruth v2.1 - Cloudflare Workers Configuration
+# ============================================
+# Tools website with FOIA generator and transparency database
+#
+# IMPORTANT: This configuration is LOCKED to a specific worker
+# Worker Name: theholetruth-v2-1
+# Account: The HOLE Foundation (1a25a792e801e687b9fe4932030cf6a6)
+# Live URL: https://theholetruth-v2-1.joe-1a2.workers.dev
+#
+# The combination of 'name' + 'account_id' ensures deployments
+# always go to the same worker - never creates a new one!
+# ============================================
+
+name = "theholetruth-v2-1"
+main = "dist/server/worker-hono.mjs"
 compatibility_date = "2024-10-22"
-pages_build_output_dir = "dist/spa"
+compatibility_flags = ["nodejs_compat"]
+
+# Lock to The HOLE Foundation account (prevents deployment to wrong account)
+account_id = "1a25a792e801e687b9fe4932030cf6a6"
+
+# Disable random *.workers.dev subdomain (use explicit name only)
+workers_dev = true
+
+# Disable preview URLs (optional - remove if you want preview deployments)
+# preview_urls = false
+
+# Serve static files from dist/spa
+[site]
+bucket = "./dist/spa"
+
+# Environment variables
+[vars]
+ENVIRONMENT = "production"
+NODE_ENV = "production"
+
+# Logging & Observability
+[observability]
+enabled = true
+head_sampling_rate = 1  # Log 100% of requests (adjust for production: 0.01 = 1%)
 
 # D1 Database for FOIA Request Tracking (not used yet - using Neon instead)
 # [[d1_databases]]

@@ -14,7 +14,6 @@ export default defineConfig(({ mode }) => ({
         "./client",
         "./shared",
         "../../node_modules",
-        "../../../us-transparency-laws-database",
       ],
       deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "server/**"],
     },
