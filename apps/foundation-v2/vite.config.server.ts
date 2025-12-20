@@ -5,9 +5,9 @@ import path from "path";
 export default defineConfig({
   build: {
     lib: {
-      entry: path.resolve(__dirname, "server/worker-hono.ts"),
-      name: "worker",
-      fileName: "worker",
+      entry: path.resolve(__dirname, "server/worker-build.ts"),
+      name: "worker-build",
+      fileName: "worker-build",
       formats: ["es"],
     },
     outDir: "dist/server",
