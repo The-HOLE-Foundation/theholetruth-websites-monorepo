@@ -17,7 +17,7 @@ import {
   statuteTexts,
   rightsOfAccess,
   wikiJurisdictionPages,
-} from '@hole-foundation/transparency-database';
+} from './db/schema-transparency';
 
 // Cloudflare Workers environment bindings
 type Bindings = {

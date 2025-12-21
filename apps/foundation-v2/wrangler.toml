@@ -1,14 +1,28 @@
 # ============================================
-# The HOLE Foundation v2 - Cloudflare Workers Builds Configuration
+# The HOLE Foundation v2 - Cloudflare Workers Configuration
 # ============================================
-# Enables automatic GitHub deployments via Workers Builds
+# Corporate website with transparency tools
+#
+# IMPORTANT: This configuration is LOCKED to a specific worker
+# Worker Name: theholefoundation-org-active
+# Account: The HOLE Foundation (1a25a792e801e687b9fe4932030cf6a6)
+# Live URL: https://theholefoundation-org-active.joe-1a2.workers.dev
+#
+# The combination of 'name' + 'account_id' ensures deployments
+# always go to the same worker - never creates a new one!
+#
+# Additional Environments:
+# - staging: theholefoundation-org-staging
+# - preview: theholefoundation-org-preview (for PRs)
+# - test: theholefoundation-org-test
+# ============================================
 
 name = "theholefoundation-org-active"
 main = "dist/server/worker-hono.mjs"
 compatibility_date = "2025-12-20"
 compatibility_flags = ["nodejs_compat"]
 
-# Use The HOLE Foundation account
+# Lock to The HOLE Foundation account (prevents deployment to wrong account)
 account_id = "1a25a792e801e687b9fe4932030cf6a6"
 
 # Workers Builds - Automatic build on GitHub push
