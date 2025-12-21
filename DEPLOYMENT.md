@@ -46,7 +46,7 @@ wrangler whoami
 
 ## GitHub Actions CI/CD (Recommended)
 
-**Automatic deployment on every push to `main`.**
+**Automatic deployment to Cloudflare Workers on every push to `main`.**
 
 ### Step 1: Initialize Git Repository
 
@@ -82,35 +82,39 @@ git push -u origin main
 | `CLOUDFLARE_API_TOKEN` | `your-api-token` | From Cloudflare dashboard |
 | `CLOUDFLARE_ACCOUNT_ID` | `1a25a792e801e687b9fe4932030cf6a6` | Your Cloudflare account ID |
 
-### Step 3: Create Cloudflare Pages Projects
+### Step 3: Verify Workers Configuration
 
-**Option A: Via Cloudflare Dashboard**
+Your wrangler.toml files are already configured for Workers deployment.
 
-1. Go to: https://dash.cloudflare.com/pages
-2. Create two projects:
-   - `foundation-v2-dev`
-   - `theholetruth-v2-dev`
-
-**Option B: Via Wrangler CLI**
-
+**Verify:**
 ```bash
-# These will be auto-created on first deployment
-# GitHub Actions handles this automatically
+cd apps/foundation-v2
+wrangler whoami  # Check you're authenticated
 ```
 
-### Step 4: Configure Environment Variables
+Workers will be auto-created on first deployment.
 
-Add secrets to Cloudflare Pages (for each project):
+### Step 4: Configure Secrets
+
+Add secrets to Cloudflare Workers:
 
 ```bash
 # Foundation app
-wrangler pages secret put DATABASE_URL --project-name foundation-v2-dev
-wrangler pages secret put AUTH0_DOMAIN --project-name foundation-v2-dev
-wrangler pages secret put AUTH0_CLIENT_ID --project-name foundation-v2-dev
+cd apps/foundation-v2
+wrangler secret put TURNSTILE_SECRET_KEY
+wrangler secret put DATABASE_URL
+wrangler secret put AUTH0_DOMAIN
+wrangler secret put AUTH0_CLIENT_ID
 
 # TheHoleTruth app
-wrangler pages secret put AUTH0_DOMAIN --project-name theholetruth-v2-dev
-wrangler pages secret put AUTH0_CLIENT_ID --project-name theholetruth-v2-dev
+cd ../theholetruth-v2
+wrangler secret put TURNSTILE_SECRET_KEY
+wrangler secret put DATABASE_URL
+wrangler secret put ANTHROPIC_API_KEY
+wrangler secret put AUTH0_DOMAIN
+wrangler secret put AUTH0_CLIENT_ID
+wrangler secret put AUTH0_AUDIENCE
+wrangler secret put AUTH0_CLIENT_SECRET
 ```
 
 ### Step 5: Deploy!
@@ -143,45 +147,36 @@ Located in `.github/workflows/`:
 
 ---
 
-## Manual Cloudflare Pages Deployment
+## Manual Cloudflare Workers Deployment
 
 **For manual deployments or testing.**
 
 ### Deploy Foundation
 
 ```bash
-# 1. Build
 cd apps/foundation-v2
 pnpm build
+wrangler deploy
 
-# 2. Deploy
-wrangler pages deploy dist/spa \
-  --project-name foundation-v2-dev \
-  --branch main
+# Deploy to staging
+wrangler deploy --env staging
 
-# 3. Note the deployment URL
+# Deploy to preview
+wrangler deploy --env preview
 ```
 
 ### Deploy TheHoleTruth
 
 ```bash
-# 1. Build
 cd apps/theholetruth-v2
 pnpm build
+wrangler deploy
 
-# 2. Deploy
-wrangler pages deploy dist/spa \
-  --project-name theholetruth-v2-dev \
-  --branch main
-```
+# Deploy to staging
+wrangler deploy --env staging
 
-### Deploy to Production
-
-```bash
-# Change project name to production project
-wrangler pages deploy dist/spa \
-  --project-name foundation-v2-production \
-  --branch production
+# Deploy to test
+wrangler deploy --env test
 ```
 
 ---

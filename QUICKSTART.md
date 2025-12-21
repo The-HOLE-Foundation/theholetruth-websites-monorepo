@@ -61,7 +61,7 @@ pnpm build:theholetruth
 
 **Time:** ~5 seconds per app
 
-## 5. Deploy to Cloudflare Pages (Method 1: GitHub Actions)
+## 5. Deploy to Cloudflare Workers (Method 1: GitHub Actions)
 
 ### Setup (One-time)
 
@@ -87,9 +87,10 @@ Add:
 ### Add Cloudflare Secrets
 
 ```bash
-wrangler pages secret put DATABASE_URL --project-name foundation-v2-dev
-wrangler pages secret put AUTH0_DOMAIN --project-name foundation-v2-dev
-wrangler pages secret put AUTH0_CLIENT_ID --project-name foundation-v2-dev
+cd apps/foundation-v2
+wrangler secret put DATABASE_URL
+wrangler secret put AUTH0_DOMAIN
+wrangler secret put AUTH0_CLIENT_ID
 ```
 
 ### Deploy
@@ -99,7 +100,7 @@ git push origin main
 # GitHub Actions automatically deploys!
 ```
 
-## 6. Deploy to Cloudflare Pages (Method 2: Manual)
+## 6. Deploy to Cloudflare Workers (Method 2: Manual)
 
 ```bash
 # Build
@@ -107,7 +108,7 @@ pnpm build:foundation
 
 # Deploy
 cd apps/foundation-v2
-wrangler pages deploy dist/spa --project-name foundation-v2-dev
+wrangler deploy
 ```
 
 ## 7. Deploy as Docker Container

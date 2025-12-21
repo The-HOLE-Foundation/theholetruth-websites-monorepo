@@ -1,11 +1,11 @@
 # ============================================
-# TheHoleTruth v2 - Cloudflare Workers Builds Configuration
+# The HOLE Foundation v2 - Cloudflare Workers Builds Configuration
 # ============================================
 # Enables automatic GitHub deployments via Workers Builds
 
-name = "theholetruth-org-active"
+name = "theholefoundation-org-active"
 main = "dist/server/worker-hono.mjs"
-compatibility_date = "2025-12-03"
+compatibility_date = "2025-12-20"
 compatibility_flags = ["nodejs_compat"]
 
 # Use The HOLE Foundation account
@@ -13,7 +13,7 @@ account_id = "1a25a792e801e687b9fe4932030cf6a6"
 
 # Workers Builds - Automatic build on GitHub push
 [build]
-command = "cd ../.. && pnpm install && pnpm --filter @hole/tailgrids-components build && cd apps/theholetruth-v2 && pnpm build"
+command = "cd ../.. && pnpm install && pnpm --filter @hole/tailgrids-components build && cd apps/foundation-v2 && pnpm build"
 
 # Serve static files from dist/spa (using newer assets config)
 [assets]
@@ -60,12 +60,12 @@ invocation_logs = true
 
 # Staging environment
 [env.staging]
-name = "theholetruth-v2-staging"
+name = "theholefoundation-org-staging"
 vars = { ENVIRONMENT = "staging" }
 
 # Preview environment for PRs
 [env.preview]
-name = "theholetruth-org-preview"
+name = "theholefoundation-org-preview"
 vars = { ENVIRONMENT = "preview", TURNSTILE_SITE_KEY = "0x4AAAAAAB0wor4WKZpEVW5S" }
 
 [env.preview.observability]
@@ -78,7 +78,7 @@ invocation_logs = true
 
 # Test environment for continuous deployment testing
 [env.test]
-name = "theholetruth-org-test"
+name = "theholefoundation-org-test"
 vars = { ENVIRONMENT = "test", NODE_ENV = "production", TURNSTILE_SITE_KEY = "0x4AAAAAAB0wor4WKZpEVW5S" }
 
 # R2 bucket for user-generated content (test env)
